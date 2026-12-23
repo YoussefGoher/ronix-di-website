@@ -1,0 +1,109 @@
+{
+  "schema": "ronix.competition-passport.v1",
+  "id": "DEC-03-OIL-DEMO",
+  "revision": 1,
+  "status": "illustrative_draft",
+  "data_classification": "public_synthetic_demonstration",
+  "problem": {
+    "en": "Estimate the direct budget exposure to an illustrative oil price shock.",
+    "ar": "تقدير الأثر المباشر لصدمة افتراضية في سعر النفط على الموازنة."
+  },
+  "sources": [
+    {
+      "title": "World Bank Commodity Markets (Pink Sheet)",
+      "url": "https://www.worldbank.org/en/research/commodity-markets",
+      "role": "Public reference for oil price context. All numeric inputs in this case are synthetic."
+    }
+  ],
+  "assumptions": [
+    "One million barrels and a fixed 35% budget exposure share.",
+    "An illustrative 49 EGP/USD rate in both paths.",
+    "The alternative reduces the modeled exposure base by 10% before implementation costs."
+  ],
+  "risks": [
+    "Actual supply contracts, FX and import volumes can change the result.",
+    "Tax receipts, offsets and indirect macroeconomic effects are outside this model."
+  ],
+  "missing_information": [
+    "Actual fiscal exposure and import commitments for the decision period.",
+    "Implementation cost and feasibility of a lower exposure policy."
+  ],
+  "review": {
+    "state": "human_review_required",
+    "approved": false
+  },
+  "evidence": {
+    "model": "oil",
+    "version": "1.0",
+    "formula": "volume × budget_exposure_share × (shock price × shock FX − baseline price × baseline FX)",
+    "limitation": "Partial direct exposure with fixed volume and budget exposure share. Excludes offsetting revenue, demand, inflation and secondary effects.",
+    "method": "deterministic_scenario",
+    "inputs": {
+      "volume": {
+        "value": "1000000",
+        "unit": "barrel"
+      },
+      "budget_exposure_share": {
+        "value": "0.35",
+        "unit": "fraction"
+      },
+      "baseline_price_usd": {
+        "value": "72",
+        "unit": "USD/barrel"
+      },
+      "shock_price_usd": {
+        "value": "84",
+        "unit": "USD/barrel"
+      },
+      "baseline_egp_per_usd": {
+        "value": "49",
+        "unit": "EGP/USD"
+      },
+      "shock_egp_per_usd": {
+        "value": "49",
+        "unit": "EGP/USD"
+      }
+    },
+    "no_shock_delta_egp": "0.00",
+    "no_policy_change_delta_egp": "205800000.00",
+    "reduced_exposure_delta_egp": "185220000.00",
+    "reduced_exposure_assumption": "Illustrative 10% reduction in the exposed base under both price or rate paths, excluding implementation costs.",
+    "sensitivity_driver": "shock_price_usd",
+    "sensitivities": [
+      {
+        "case": "lower",
+        "driver_value": "75.6",
+        "delta_egp": "61740000.00"
+      },
+      {
+        "case": "central",
+        "driver_value": "84",
+        "delta_egp": "205800000.00"
+      },
+      {
+        "case": "upper",
+        "driver_value": "92.4",
+        "delta_egp": "349860000.00"
+      }
+    ],
+    "sensitivity_rule": "±10% of the scenario driver, capped at the model input limit",
+    "observation_provenance": "user_supplied_unverified",
+    "reassessment": {
+      "observed_value": "99",
+      "outside_sensitivity_range": true,
+      "proposed_delta_egp": "463050000.00"
+    }
+  },
+  "verification": {
+    "status": "passed",
+    "method": "exact_rational_v1",
+    "checks": {
+      "no_shock": true,
+      "shock": true,
+      "alternative": true,
+      "sensitivity": true,
+      "reassessment": true
+    }
+  },
+  "evidence_sha256": "0beecd8d6742ec499eedb47c40379547bb0bf829ece2f8c8c1a5089959a63ed2"
+}
